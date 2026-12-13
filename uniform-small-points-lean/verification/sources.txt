@@ -1,0 +1,7 @@
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+883/883 OAI Lean sources verified against the Git blob IDs in lean/OAI at this commit.
+Git object hash algorithm for openai/math: SHA-1
+Local Lean modules under UniformSmallPoints/: 64
+All local modules reachable from the root module.
+Lean 4.34.1, mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+The build logs are incremental Lake logs. A separate fresh kernel replay was stopped before completion.
