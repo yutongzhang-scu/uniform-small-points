@@ -15,8 +15,10 @@ $$
 则下列集合有限，且满足
 
 $$
-\#\{x\in\mathbb P^1(K)\mid \widehat h_f(x)\le\delta\mathcal H_K(f)\}\le M,
-\qquad \#\operatorname{Pre}(f,K)\le M.
+\#\left\{x\in\mathbb{P}^1(K)\mid
+\widehat{h}_f(x)\le\delta\mathcal{H}_K(f)\right\}\le M,
+\qquad
+\#\mathrm{Pre}(f,K)\le M.
 $$
 
 每个游荡点还满足 $\widehat h_f(x)>\delta d^{-M}\mathcal H_K(f)$。两条推论与主定理共用同一对常数。与论文相同，证明给出存在性，未计算具体的 $\delta,M$。
