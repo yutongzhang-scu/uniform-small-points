@@ -1,0 +1,795 @@
+% Compile twice with pdfLaTeX. No external bibliography or figures are required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Uniform small points for rational maps on the projective line via higher abc},
+  pdfauthor={Yutong Zhang and Yaoran Yang}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{inputthm}{Higher \(abc\) input}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\PL}{\mathbb P^1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\hhat}{\widehat h}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\GG}{\mathrm{PGL}_2}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Ram}{\operatorname{Ram}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Pre}{\operatorname{PrePer}}
+\newcommand{\Norm}{\mathrm N}
+\newcommand{\ord}{\operatorname{ord}}
+
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\numberwithin{equation}{section}
+\title[Uniform small points on the projective line]{Uniform small points
+for rational maps on the projective line via higher $abc$}
+\author{Yutong Zhang}
+\author{Yaoran Yang}
+\address{School of Mathematics, Sichuan University, Chengdu, China}
+\date{December 13, 2026}
+
+\begin{document}
+\begin{abstract}
+Let \(f\) be a rational map of degree \(d\ge2\) over a number field
+\(K\) of degree at most \(D\), and let \(\HH_K(f)\) be one plus the
+minimum coefficient height in its \(\GG(K)\)-conjugacy class.
+Assuming the bounded-degree higher \(abc\) inequality, we prove that
+\(\hhat_f(x)\le\delta\HH_K(f)\) holds for at most \(M\) points
+\(x\in\PL(K)\), where \(\delta>0\) and \(M\) depend only on
+\(d\) and \(D\). This gives the Morton--Silverman uniform boundedness
+conjecture on \(\PL\) and Silverman's dynamical Lang inequality.
+For each integer \(k\ge1\) and each finite set of at least
+\(m_0(k,D)\) points in \(\PL(K)\), we bound the mean cross-ratio height
+in terms of the frequency of pairwise collisions outside a finite set of primes. The contribution from the
+excluded primes and ramification has coefficient \(8/k\).
+We obtain this factor by taking \(k\) cross-ratios with three common
+reference points. A determinant of homogeneous iterates bounds the
+collision sum at primes of good reduction. Interpolation bounds
+\(\HH_K(f)\) in terms of the mean cross-ratio height of
+\(S\cup f(S)\) for finite \(S\subset\PL(K)\) with \(\#S\ge2d+1\).
+\end{abstract}
+\maketitle
+
+\section{The two uniformity problems}
+
+Let \(K\) be a number field and \(f\in K(z)\) a rational map of degree
+\(d\ge2\). Write \(h\) for absolute logarithmic projective height and
+\(h(f)\) for the height of the joint coefficient vector of a coprime
+homogeneous lift of \(f\). Put
+\begin{equation}\label{scales}
+ \HH_K(f)=1+\min_{\gamma\in\GG(K)} h(\gamma f\gamma^{-1}),
+ \qquad
+ \hhat_f(x)=\lim_{j\to\infty}d^{-j}h(f^j(x)).
+\end{equation}
+The minimum exists by Northcott's theorem. A point is \emph{preperiodic}
+if its forward orbit is finite, and \emph{wandering} otherwise.
+The minimum may vary among \(K\)-forms of a given geometric conjugacy
+class, but it need not distinguish them. For instance, \(z^3\) and
+\(-z^3\) both have coefficient height zero and are conjugate over
+\(\Q(i)\). They have four and two \(\Q\)-rational fixed points,
+respectively, so they are not conjugate over \(\Q\).
+
+\begin{theorem}\label{main}
+Assume the higher \(abc\) inequality of Section~\ref{sec:input}.
+For integers \(d\ge2\) and \(D\ge1\) there exist \(\delta=\delta(d,D)>0\)
+and an integer \(M=M(d,D)\ge1\) such that for every number field \(K\)
+with \([K:\Q]\le D\) and every \(f\in K(z)\) of degree \(d\),
+\begin{equation}\label{small}
+ \#\{x\in\PL(K) : \hhat_f(x)\le\delta\,\HH_K(f)\}\le M .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{both}
+With the hypotheses and constants of Theorem~\ref{main}, write
+\(\Pre(f,K)\) for the set of \(K\)-rational preperiodic points of \(f\).
+Then
+\begin{align}
+ \#\Pre(f,K)&\le M, \label{ubc}\\
+ \hhat_f(x)&>\delta d^{-M}\HH_K(f)
+       \qquad\text{for every wandering } x\in\PL(K). \label{lang}
+\end{align}
+\end{corollary}
+\begin{proof}
+Each preperiodic point has canonical height zero. If \eqref{lang}
+fails, then \(x,f(x),\ldots,f^M(x)\) give \(M+1\) distinct points in
+the set in \eqref{small}, since \(\hhat_f(f(x))=d\hhat_f(x)\).
+\end{proof}
+
+Equation~\eqref{ubc} is the projective-line case of the conjecture of
+Morton and Silverman \cite{MS}. Equation~\eqref{lang} gives the minimal
+coefficient height formulation of Silverman's dynamical Lang conjecture
+\cite[Conjecture 22]{AWS}, uniformly over number fields of degree
+at most \(D\).
+Section~\ref{sec:consequences} treats the moduli and minimal resultant
+formulations \cite[Conjecture 4.98]{Silverman} and
+\cite[Conjecture 3.17]{Zhang}. Hutz \cite[Conjectures 1 and 2]{Hutz}
+records both conjectures for rational maps on \(\PL\).
+
+Assuming a generalized \(abc\) conjecture, Looper
+\cite[Theorems 1.2 and 1.3]{Looper} proves uniform boundedness for
+polynomials over a fixed number field and bounds the canonical height
+of wandering points from below in terms of the critical height.
+Our use of cross-ratios follows Looper, who credits Benedetto with
+this suggestion. For general rational maps,
+Yap \cite[Theorems 1.1 and 1.2]{Yap} proves bounds that depend on the
+number of places of bad reduction, counting all archimedean places
+as bad. We use Baker's basis of homogeneous forms
+\cite[Proposition 2.6]{Baker} to bound the frequency of collisions at
+finite places of good reduction.
+
+For a model of minimum coefficient height, the sum of the normalized
+logarithms of the norms of the bad primes is \(O_d(\HH_K(f))\).
+To reduce the coefficient of this term, we form a single zero-sum
+tuple from \(k\) cross-ratios with three common reference points.
+For a finite set \(T\) with mean cross-ratio height \(\rho(T)\),
+the sampling in Lemma~\ref{shared} gives an expected tuple height
+of at least \(k\rho(T)/2\), whereas each
+bad prime contributes at most once to its radical. Proposition~\ref{config}
+applies to all sufficiently large finite sets, independently of the
+dynamics.
+Interpolation bounds \(\HH_K(f)\) from above in terms of
+\(\rho(S\cup f(S))\) for any finite \(S\subset\PL(K)\) with
+\(\#S\ge 2d+1\).
+
+\section{Heights and the arithmetic input}\label{sec:input}
+
+For a number field \(E\) put \(e_E=[E:\Q]\).
+At a finite place \(v\), write \(q_v=\#\kappa(v)\),
+\(\ell_v=\log q_v/e_E\), and \(|x|_v=q_v^{-\ord_v(x)}\) with integral
+valuation. At an infinite place use the ordinary absolute value with
+weight \(n_v=1\) or \(2\) according as the place is real or complex.
+Set \(n_v=1\) at finite places. For a nonzero vector \(a\) over \(E\),
+\[
+ h([a])=\frac1{e_E}\sum_v n_v\log\nn{a}_v,
+ \qquad \nn{a}_v=\max_i|a_i|_v.
+\]
+In particular \(h(z)=h([z:1])=(2e_E)^{-1}\sum_v n_v
+\big|\log |z|_v\big|\) for \(z\ne0\), by the product formula.
+
+For a tuple \(a\) of nonzero elements and a finite set \(B\) of finite
+places, define
+\begin{align*}
+ \rad_E(a)&=\sum_{\substack{v\text{ finite}\\
+       \ord_v(a_i)\text{ not all equal}}}\ell_v,
+ & \wt_E(B)&=\sum_{v\in B}\ell_v,\\
+ \Ram(E)&=\sum_{v\text{ finite}}(e_v-1)\ell_v,
+ &R_E(B)&=\wt_E(B)+\Ram(E),
+\end{align*}
+where \(e_v\) is the ramification index over \(\Q\).
+We use the following bounded-degree specialization of the higher
+\(abc\) inequality in \cite{OAI}.
+
+\begin{inputthm}
+For integers \(n\ge2\) and \(D\ge1\) there are a nonzero homogeneous polynomial
+\(P\in\Q[A_1,\ldots,A_n]\) and a constant \(C_{n,D}\) with the
+following property. For every number field \(E\) of degree at most \(D\)
+and every \(a\in(E^\times)^{n+1}\) with
+\(\sum_{i=1}^{n+1}a_i=0\) and \(P(a_1,\ldots,a_n)\ne0\),
+\begin{equation}\label{abc}
+ h([a])\le 2\big(\rad_E(a)+\Ram(E)\big)+C_{n,D}.
+\end{equation}
+\end{inputthm}
+
+To obtain \eqref{abc} from \texttt{SharpHigherABC} in \cite{OAI}, take
+\(F=\Q\), \(b=D\) and \(\varepsilon=u=1\). The field generated over
+\(\Q\) by the coordinate ratios is a subfield of \(E\), so its degree
+is at most \(D\). The base-field factor is \(1\) and the relative
+ramification term is \(\Ram(E)\).
+Sutherland \cite{MIT} reports independent checks of the Lean proof
+of \texttt{SharpHigherABC} against its formal statement.
+
+\begin{lemma}\label{ram}
+Let \(L\ge0\). Suppose \(E\) has degree at most \(D\) and is generated over \(\Q\) by
+a finite collection of algebraic numbers of height at most \(L\).
+Then \(\Ram(E)\ll_D 1+L\), independently of the size of the collection.
+\end{lemma}
+\begin{proof}
+Adjoin generators one at a time, omitting redundant ones. Each strict
+step at least doubles the degree, so at most \(\lfloor\log_2D\rfloor\)
+generators suffice. For such a generator \(\alpha\) of degree \(r\),
+let \(A\in\mathbb Z[t]\) be its primitive minimal polynomial, with
+leading coefficient \(a_r\). Its coefficients are bounded by
+\(2^r\exp(rh(\alpha))\) by the product formula for the Mahler measure.
+Consequently \(\log|a_r\operatorname{disc}(A)|\ll_D 1+L\).
+Outside the primes dividing this nonzero integer the polynomial becomes
+monic after division by a unit and has separable reduction. Its local
+splitting field is unramified by Hensel's lemma. Composita preserve this
+property. Above any rational prime \(p\) the total contribution to
+\(\Ram(E)\) is at most \(\log p\), since
+\(\sum_{v\mid p} e_v[\kappa(v):\mathbb F_p]=e_E\). Summing proves the claim.
+\end{proof}
+
+\section{A cross-ratio bound for finite sets}\label{sec:cross}
+
+Let \(T\subset\PL(E)\) be a set of \(m\ge4\) points. Write \([x,y]\)
+for the determinant of two homogeneous coordinate vectors. For distinct
+\(a,b,c\) the map
+\[
+ \tau_{a,b,c}(x)=\frac{[x,b][a,c]}{[x,c][a,b]}
+\]
+sends \(a,b,c\) to \(1,0,\infty\), respectively. Define
+\begin{align}
+ \rho(T)&=\E_{a,b,c,x}\,h\big(\tau_{a,b,c}(x)\big),\label{rho}\\
+ \Col_{E,B}(T)&=\sum_{\substack{v\ \mathrm{finite}\\v\notin B}}
+       \ell_v\,\Pr_{x,y}(\widetilde x_v=\widetilde y_v).\label{collision}
+\end{align}
+The two averages use uniform ordered tuples of distinct elements of \(T\).
+The point \(\widetilde x_v\in\PL(\kappa(v))\) is obtained by reducing
+a primitive local lift of \(x\). Definition~\eqref{collision} also
+applies when \(m=2,3\).
+Only finitely many primes contribute, as each pair is distinct.
+The quantity \(\rho\) is invariant under simultaneous projective changes
+of coordinates. The collision sum uses the chosen coordinates.
+
+\begin{proposition}\label{config}
+Assume \eqref{abc}. For integers \(k\ge1\) and \(D\ge1\) there are
+\(m_0(k,D)\) and \(C(k,D)\) such that if \([E:\Q]\le D\) and
+\(m\ge m_0(k,D)\), then for every finite set \(B\) of finite places,
+\begin{equation}\label{upper}
+ \rho(T)\le \frac{8}{k}R_E(B)+48\,\Col_{E,B}(T)+C(k,D).
+\end{equation}
+\end{proposition}
+
+In \eqref{upper} the coefficient of \(R_E(B)\) tends to zero as \(k\)
+increases, while the coefficient of the collision sum stays fixed.
+The factor \(k\) in the next inequality comes from using the same
+reference triple for all \(k\) cross-ratios.
+
+\begin{lemma}\label{shared}
+Choose \(a,b,c\) uniformly without replacement from \(T\). Given this
+triple, draw \(x_1,\ldots,x_k\) independently and uniformly from
+\(T\setminus\{a,b,c\}\), allowing repetitions. Set \(z_i=\tau_{a,b,c}(x_i)\).
+Then
+\begin{equation}\label{amplify}
+ \E\,h(z_1\cdots z_k)\ge \frac{k}{2}\rho(T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(b,c\) and a place \(v\). On \(U=T\setminus\{b,c\}\) put
+\(u(y)=\log|[y,b]/[y,c]|_v\), using fixed lifts of \(b,c\). For
+\(s=|U|\) let \(\bar u=s^{-1}\sum_{y\in U}u(y)\).
+We have \(\log|z_i|_v=u(x_i)-u(a)\). Since \(x_i\) is uniform on
+\(U\setminus\{a\}\),
+\[
+ \E(\log|z_i|_v\mid a,b,c)
+  =\frac{s\bar u-u(a)}{s-1}-u(a)
+  =\frac{s}{s-1}(\bar u-u(a)).
+\]
+Convexity of the absolute value gives
+\[
+ \E\left(\left|\sum_{i=1}^k\log|z_i|_v\right|\,\middle|\, a,b,c\right)
+ \ge \frac{ks}{s-1}|u(a)-\bar u|.
+\]
+On the other hand, averaging the triangle inequality about \(\bar u\)
+over ordered distinct pairs in \(U\) yields
+\[
+ \E\big(\big|\log|z_1|_v\big|\mid b,c\big)
+ \le 2\,\E\big(|u(a)-\bar u|\mid b,c\big).
+\]
+Average the first bound over \(a\) and combine the two inequalities.
+Now average over \(b,c\) and sum over places with weights \(n_v/(2e_E)\).
+The product formula gives \eqref{amplify}.
+\end{proof}
+
+\begin{lemma}\label{exception}
+With the preceding sampling rule, let \(Q\in\Q[Z_1,\ldots,Z_k]\)
+be nonzero and let \(\mathcal B\) be the event \(Q(z_1,\ldots,z_k)=0\).
+Then for each \(i\)
+\[
+ \E\big(\mathbf 1_{\mathcal B}h(z_i)\big)
+ \le C_Q+\frac{\deg Q}{m-3}\rho(T)
+\]
+for a constant \(C_Q\) depending only on \(Q\).
+\end{lemma}
+\begin{proof}
+View \(Q\) as a polynomial in the other variables with coefficients
+in \(\Q[Z_i]\). There are only finitely many \(t\in\overline{\Q}\)
+at which every coefficient vanishes, since at least one coefficient
+is a nonzero polynomial in one variable. Let \(C_Q\) be the maximum
+of zero and the heights of all such roots over all indices \(i\).
+For any other value of \(z_i\), condition on \(a,b,c\) and \(z_i\).
+The remaining variables are independent uniform draws from a set
+of size \(m-3\),
+since \(\tau_{a,b,c}\) is injective. A nonzero polynomial of total
+degree \(r\) on such a product grid vanishes with probability at most
+\(r/(m-3)\). This follows by induction on the number of variables,
+first excluding zeros of the leading coefficient in the last variable
+and then using the univariate root bound. The case of no remaining
+variables is immediate. Multiply the conditional bound by \(h(z_i)\)
+and average, using \(\E h(z_i)=\rho(T)\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{config}]
+With the sampling of Lemma~\ref{shared}, put \(p_0=1\) and
+\(p_i=z_1\cdots z_i\).
+Consider the \(k+2\) nonzero entries
+\begin{equation}\label{telescope}
+ A=(p_0-p_1,\ p_1-p_2,\ \ldots,\ p_{k-1}-p_k,\ p_k,\ -1).
+\end{equation}
+They sum to zero and \(h([A])\ge h(p_k)\) by the last two entries.
+For example, when \(k=2\) the tuple is
+\((1-z_1,z_1(1-z_2),z_1z_2,-1)\).
+
+Take \(n=k+1\) in \eqref{abc}. The polynomial
+\(Q(Z)=P(A_1(Z),\ldots,A_{k+1}(Z))\) is nonzero, where \(A(Z)\)
+is given by \eqref{telescope} with indeterminates \(Z_i\) in place of
+the sampled values \(z_i\). Indeed, on \(\sum_{j=1}^{k+1} A_j=1\) put
+\(p_i=1-\sum_{j=1}^i A_j\) for \(1\le i\le k\). On the dense open
+subset where \(p_1\cdots p_k\ne0\), the inverse is \(Z_i=p_i/p_{i-1}\).
+A homogeneous polynomial vanishing identically on this affine hyperplane
+would vanish on the open set \(\sum A_j\ne0\) by scaling.
+
+On the exceptional event \(\mathcal B\) of Lemma~\ref{exception}, we use
+\(h(p_k)\le\sum_i h(z_i)\). By Lemmas~\ref{shared} and~\ref{exception}, for
+\(m-3\ge4\deg Q\),
+\begin{equation}\label{retained}
+ \E\big(\mathbf 1_{\mathcal B^c}h([A])\big)
+ \ge \frac{k}{2}\rho(T)-kC_Q-\frac{k\deg Q}{m-3}\rho(T)
+ \ge \frac{k}{4}\rho(T)-kC_Q .
+\end{equation}
+
+If \(a,b,c,x_i\) have pairwise distinct reductions, \(z_i\) and
+\(1-z_i\) are units. This follows from the formula for \(\tau\) and
+the identity \(1-z_i=[x_i,a][c,b]/([x_i,c][a,b])\). If this holds
+for every \(i\), all entries of \eqref{telescope} are units.
+Outside \(B\), a prime in the radical therefore gives a collision
+either among \(a,b,c\) or between some \(x_i\) and one of \(a,b,c\).
+There are \(3+3k\le6k\) such pairs. Each is uniformly distributed
+over ordered pairs of distinct points of \(T\). Hence
+\begin{equation}\label{radical}
+ \E\,\rad_E(A)\le\wt_E(B)+6k\,\Col_{E,B}(T).
+\end{equation}
+Apply \eqref{abc} off \(\mathcal B\), taking its additive constant
+nonnegative. By \eqref{retained} and \eqref{radical},
+\[
+ \frac{k}{4}\rho(T)\le
+  2R_E(B)+12k\,\Col_{E,B}(T)+C_{k+1,D}+kC_Q.
+\]
+Division by \(k/4\) proves \eqref{upper}, with \(m_0=3+\max\{1,4\deg Q\}\)
+and \(C(k,D)=4C_Q+4C_{k+1,D}/k\).
+\end{proof}
+
+\section{Dynamics at the good primes}\label{sec:good}
+
+Take \(g=[F_0:F_1]\) of degree \(d\ge2\) over \(E\), with coprime binary
+forms of degree \(d\). Write \(F=(F_0,F_1)\),
+\(H=1+h(g)\) and \(L_v=\nn{F}_v\) for the maximum absolute value of
+their coefficients at \(v\). The model has good reduction at a
+finite place \(v\) if its resultant is a unit after scaling the lift
+locally so that \(L_v=1\). Denote the set of finite places of bad
+reduction for this model by \(B_g\).
+
+\begin{lemma}\label{model}
+We have
+\begin{equation}\label{modelbds}
+ \wt_E(B_g)\le 2d\,h(g)+\log((2d)!),
+ \qquad |h(x)-\hhat_g(x)|\ll_d H .
+\end{equation}
+The second bound holds for all \(x\in\PL(E)\).
+\end{lemma}
+\begin{proof}
+Put \(R=\Res(F_0,F_1)\ne0\). At each finite place put
+\(b_v=\min_{c\ne0}\ord_v(c)\), where \(c\) runs over the nonzero
+coefficients of \(F\). The valuation of the resultant of a primitive
+local lift is \(r_v=\ord_v(R)-2db_v\). Thus \(r_v\ge0\), with
+\(r_v>0\) precisely on \(B_g\), and
+\[
+ r_v\log q_v=2d\log L_v-\log|R|_v .
+\]
+At each archimedean place the Sylvester determinant gives
+\(|R|_v\le (2d)!\,L_v^{2d}\). The product formula for \(R\) yields
+\[
+ \wt_E(B_g)\le\sum_{v\ {\rm finite}}r_v\ell_v
+ \le 2d\,h(g)+\log((2d)!).
+\]
+
+For the second estimate, \(h(g(x))\le d h(x)+h(g)+\log(d+1)\) follows
+by evaluation. The adjugate of the same Sylvester matrix gives identities
+\[
+ R X_i^{2d-1}=U_{i0}F_0+U_{i1}F_1\qquad(i=0,1),
+\]
+where \(U_{ij}\) have degree \(d-1\) in the variables and coefficients
+given up to sign by minors of size \(2d-1\). For a lift \(X\) of
+\(x\), choose \(i\) with \(|X_i|_v=\nn{X}_v\). Each \(U_{ij}\) has at
+most \(d\) terms, so
+\[
+ |R|_v\nn{X}_v^d\le c_v L_v^{2d-1}\nn{F(X)}_v,
+ \qquad
+ c_v=\begin{cases}1&v\text{ finite},\\ (2d)!&v\mid\infty.\end{cases}
+\]
+Summing logarithms and using the product formula gives
+\(d h(x)\le h(g(x))+(2d-1)h(g)+\log((2d)!)\).
+The bound for \(\hhat_g\), as well as existence of the limit in
+\eqref{scales}, follows on telescoping the differences between
+successive \(d^{-j}h(g^j(x))\).
+\end{proof}
+
+\begin{proposition}\label{det}
+For any \(T\subset\PL(E)\) of size \(m\ge d\) one has
+\begin{equation}\label{detest}
+ \Col_{E,B_g}(T)
+ \le 2\,\frac{1}{m}\sum_{x\in T}\hhat_g(x)
+       +O_d\left(\frac{\log(2m)}{m}H\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take \(N=d^r\) distinct points \(x_1,\ldots,x_N\) with \(r\ge1\).
+Choose lifts \(X_i\in E^2\setminus\{0\}\). Write \(F^{(j)}\) for the
+\(j\)-th homogeneous iterate, starting with the identity. Following
+Baker's basis construction \cite[Proposition 2.6]{Baker}, use the \(N\)
+forms
+\begin{equation}\label{basis}
+ B_{\mathbf a}(X)=\prod_{j=0}^{r-1}
+       F^{(j)}_0(X)^{a_j}F^{(j)}_1(X)^{d-1-a_j},
+ \qquad 0\le a_j<d .
+\end{equation}
+Each form has degree \(N-1\). They form a basis of the binary forms of
+this degree. In fact, on the affine chart, divide them all by the
+nonzero product \(\prod_{j<r} F^{(j)}_1(t,1)^{d-1}\).
+The resulting functions \(\prod_{j<r} g^j(t)^{a_j}\) form a basis of
+\(E(t)\) over \(E(g^r(t))\). Indeed, \(g^j(t)\) is transcendental
+over \(E\), and
+\[
+ [E(g^j(t)):E(g^{j+1}(t))]=[E(t):E(g(t))]=\deg g=d.
+\]
+Multiplying the power bases in this tower proves the assertion.
+In particular the forms are independent over \(E\).
+
+Let \(\Delta=\det(B_{\mathbf a}(X_i))_{i,\mathbf a}\).
+Changing from monomials to \eqref{basis} expresses \(\Delta\), up to
+sign, as a nonzero coefficient determinant times
+\(\prod_{i<j}[X_i,X_j]\). In particular \(\Delta\ne0\).
+At a finite place define the nonnegative quantity
+\[
+ \lambda_v(x_i,x_j)=
+ \log\frac{\nn{X_i}_v\nn{X_j}_v}{|[X_i,X_j]|_v}.
+\]
+It is at least \(\log q_v\) when the reductions coincide.
+For each place put
+\[
+ W_v=(d-1)\sum_{i=1}^N\sum_{j=0}^{r-1}
+                       \log\nn{F^{(j)}(X_i)}_v.
+\]
+We claim that
+\begin{equation}\label{localdet}
+ \log|\Delta|_v\le
+ \begin{cases}
+ W_v-\displaystyle\sum_{i<j}\lambda_v(x_i,x_j),&v\text{ finite and good},\\
+ W_v,&v\in B_g,\\
+ W_v+\log(N!),&v\mid\infty .
+ \end{cases}
+\end{equation}
+The last two estimates follow by expanding the determinant row by row.
+For the first, replacing \(F\) by \(\alpha F\) multiplies \(F^{(j)}\)
+by \(\alpha^{(d^j-1)/(d-1)}\). Thus both \(\log|\Delta|_v\) and
+\(W_v\) change by
+\[
+ N\sum_{j=0}^{r-1}(d^j-1)\log|\alpha|_v .
+\]
+We may therefore take \(F\) primitive and integral at \(v\).
+The coefficient determinant of \eqref{basis} is then integral.
+Good reduction
+implies \(\nn{F(Y)}_v=\nn{Y}_v^d\) for every \(Y\), by first taking
+\(Y\) primitive and using the unit resultant. Hence
+\(W_v=(N-1)\sum_i\log\nn{X_i}_v\). The Vandermonde product above now
+gives the first line of \eqref{localdet}.
+
+Sum \eqref{localdet} with the normalized weights and use the product
+formula for \(\Delta\). With \(T_N=\{x_1,\ldots,x_N\}\) this gives
+\begin{align*}
+ \binom N2\Col_{E,B_g}(T_N)
+ &\le\log(N!)+(d-1)\sum_{i=1}^N\sum_{j=0}^{r-1} h(g^j(x_i))\\
+ &\le (N-1)\sum_{i=1}^N\hhat_g(x_i)+O_d(N\log(2N)H),
+\end{align*}
+where we used Lemma~\ref{model} and \((d-1)\sum_{j<r}d^j=N-1\).
+Divide by \(\binom N2\). For arbitrary \(m\), choose \(N\le m<dN\)
+with \(N\) a power of \(d\) and average over uniform \(N\)-element
+subsets of \(T\). The averages over single points and over distinct
+pairs become the corresponding averages on \(T\). Since
+\(\log(2N)/N\le d\log(2m)/m\), this gives \eqref{detest}.
+\end{proof}
+
+\section{Recovering the height of the map}\label{sec:interpolation}
+
+\begin{lemma}\label{interpol}
+Let \(S\subset\PL(K)\) have \(s\ge 2d+1\) elements and
+\(T=S\cup f(S)\). Then
+\begin{equation}\label{lower}
+ \HH_K(f)\le 4d(2d+1)\rho(T)+1+\log((2d+1)!).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix three distinct points \(a,b,c\) of \(T\), take
+\(\tau=\tau_{a,b,c}\) and write \(g=\tau f\tau^{-1}\).
+Any \(r=2d+1\) distinct points \(x_i\in S\) determine \(g\) from the
+pairs \(y_i=\tau x_i,\ w_i=\tau f(x_i)\). Indeed the equations
+\([G(y_i),w_i]=0\) are linear in the \(2d+2\) coefficients of the
+unknown pair \(G\) of degree-\(d\) forms. For any solution, the
+cross-product with a coprime lift of \(g\) is a binary form of
+degree \(2d\) vanishing at all \(y_i\), even if \(G(y_i)=0\) for
+some \(i\). The \(y_i\) are distinct, so the form vanishes identically.
+Coprimality and equality of degrees imply that \(G\) is a scalar
+multiple of the lift.
+
+The matrix has a one-dimensional kernel and hence rank \(r\).
+Its signed maximal minors give a coefficient vector for \(g\).
+The row indexed by \(i\) has norm at most
+\(\nn{y_i}_v^d\nn{w_i}_v\) in homogeneous coordinates. Hence
+\[
+ h(g)\le \log(r!)+\sum_{i=1}^r\big(d h(\tau x_i)+h(\tau f(x_i))\big).
+\]
+Average over \(r\)-element subsets of \(S\). Each value of \(f\)
+has at most \(d\) distinct preimages and \(m=|T|\le2s\), so
+\[
+ \HH_K(f)-1\le h(g)\le
+ \log(r!)+\frac{2dr}{s}\sum_{y\in T}h(\tau y)
+ \le\log(r!)+\frac{4dr}{m}\sum_{y\in T}h(\tau y).
+\]
+The three reference points have images of height zero. Averaging the
+last expression over triples replaces the mean height by
+\((m-3)\rho(T)/m\), proving \eqref{lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose \(\gamma\in\GG(K)\) such that \(g=\gamma f\gamma^{-1}\)
+satisfies \(H=1+h(g)=\HH_K(f)=\HH_K(g)\). Since
+\(g^j(\gamma x)=\gamma f^j(x)\) and \(h(\gamma y)=h(y)+O_\gamma(1)\),
+dividing by \(d^j\) and taking the limit gives
+\(\hhat_g(\gamma x)=\hhat_f(x)\).
+
+Let \(S\subset\PL(K)\) consist of \(s\ge2d+1\) distinct points with
+\(\hhat_g(x)\le\delta H\), where \(0<\delta\le1\) will be chosen below.
+Put \(T=S\cup g(S)\), \(m=|T|\). Every \(y\in T\) satisfies
+\(\hhat_g(y)\le d\delta H\), so \(h(y)\ll_d H\) by Lemma~\ref{model}.
+Let \(E\subseteq K\) be generated by the finite affine coordinates
+of \(T\) and the coefficient ratios of \(g\) with respect to one nonzero
+coefficient. Projecting the coefficient vector onto two coordinates
+shows that each ratio has height at most \(h(g)\). Thus \(g\) and \(T\)
+are defined over \(E\). Since \(g\) attains the minimum over
+\(\GG(K)\) and \(\GG(E)\subseteq\GG(K)\), we have \(\HH_E(g)=H\).
+Lemmas~\ref{ram} and~\ref{model} give
+\begin{equation}\label{cost}
+ R_E(B_g)\le A_{d,D} H .
+\end{equation}
+Using \(E\) in \eqref{cost} keeps the bound independent of the
+ramification of \(K/E\).
+
+Put \(L_d=4d(2d+1)\). For \(m\ge m_0(k,D)\), combine
+\eqref{lower}, \eqref{upper}, \eqref{cost} and \eqref{detest} to obtain
+\begin{equation}\label{absorb}
+ H\le\left(\frac{8L_d A_{d,D}}{k}
+       +96dL_d\delta+B_d\frac{\log(2m)}m\right)H+C_{d,D,k}.
+\end{equation}
+Here \(B_d\) is independent of \(k,D,\delta\). First choose \(k\) large
+enough that the first term in parentheses is at most \(1/6\).
+Next choose \(\delta>0\) making the second term at most \(1/6\).
+Finally choose \(m_1\ge\max\{2d+1,m_0(k,D)\}\) making the third
+term at most \(1/6\) for all \(m\ge m_1\).
+
+Sets of size \(s<2d+1\) already satisfy \(s<m_1\), as do sets
+with \(m<m_1\). Otherwise the coefficient of \(H\) on the right
+of \eqref{absorb} is at most \(1/2\). Hence
+\(H\le 2C_{d,D,k}\), so the points of \(S\) have bounded ordinary height
+depending only on \(d,D\). Their degrees over \(\Q\) are at most \(D\).
+Northcott's theorem gives a uniform bound on their total number, over
+all such fields at once. Since \(S\) was arbitrary, this proves
+\eqref{small}.
+\end{proof}
+
+\section{Consequences and variants}\label{sec:consequences}
+
+\subsection{Moduli and minimal resultants}
+Fix a locally closed immersion \(\iota\) of the moduli space
+\(\MM_d\) into projective space over \(\overline{\Q}\), and denote
+the associated height by \(h_{\MM_d}\). Let \(\mathfrak R_f\) be
+the minimal resultant ideal of \(f\). Its exponent at a finite place
+\(v\) is the least valuation of the resultant of a primitive lift
+among the \(\GG(K_v)\)-conjugates of \(f\). The bound below also
+holds if one minimizes over \(\GG(K)\) at each \(v\).
+
+\begin{corollary}\label{strong}
+Under the input of Section~\ref{sec:input}, for every wandering
+\(x\in\PL(K)\) and \([K:\Q]\le D\),
+\[
+ \hhat_f(x)\gg_{d,D,\iota}
+ 1+h_{\MM_d}([f])+
+ \frac{\log\Norm_{K/\Q}\mathfrak R_f}{[K:\Q]} .
+\]
+\end{corollary}
+\begin{proof}
+The map from the open coefficient space of rational maps to the
+embedded moduli space is a fixed morphism. On finitely many open charts
+it is given by tuples of homogeneous polynomials of bounded degrees.
+Choose \(g\) minimizing the coefficient height in the
+\(\GG(K)\)-conjugacy class of \(f\). Evaluate the chart polynomials
+at \(g\) in a finite extension of \(K\) containing their coefficients.
+The absolute height inequality for polynomial evaluation gives
+\(h_{\MM_d}([f])\ll_{d,\iota}1+h(g)\).
+At each finite place the exponent of \(\mathfrak R_f\) is at most
+\(r_v\) for this model over \(K\). The weighted sum in the proof of
+Lemma~\ref{model} therefore gives
+\[
+ [K:\Q]^{-1}\log\Norm_{K/\Q}\mathfrak R_f
+ \le 2d\,h(g)+\log((2d)!).
+\]
+The assertion follows from \eqref{lang}. Since \([K:\Q]\le D\),
+the same lower bound holds with \(\log\Norm_{K/\Q}\mathfrak R_f\)
+in place of the normalized term after dividing the implied constant
+by \(D\).
+\end{proof}
+
+\subsection{Points of bounded degree}
+Let \([K:\Q]\le D\), let \(f\in K(z)\) have degree \(d\ge2\), and
+fix an integer \(r\ge1\). Put \(M'=M(d,Dr)\). Under the hypothesis
+of Theorem~\ref{main},
+\begin{equation}\label{degree}
+ \#\{x\in\Pre(f,\overline K):[K(x):K]\le r\}
+ \le \sum_{0\le i<j\le M'}(d^i+d^j).
+\end{equation}
+Indeed, for each such \(x\), the entire orbit lies in \(\PL(K(x))\) and
+\([K(x):\Q]=[K(x):K][K:\Q]\le Dr\). By \eqref{ubc}, two of the first
+\(M'+1\) iterates agree at \(x\). The equation \(f^i=f^j\) is cut out
+on \(\PL\) by a nonzero form of degree \(d^i+d^j\), since the two maps
+have different degrees. Taking the union proves \eqref{degree}.
+For wandering \(x\) in the same degree range, Corollary~\ref{strong}
+over \(K(x)\) gives
+\(\hhat_f(x)\gg_{d,D,r,\iota}1+h_{\MM_d}([f])\).
+In \eqref{lang} applied over \(K(x)\), the minimum defining
+\(\HH_{K(x)}(f)\) is taken over \(\GG(K(x))\).
+
+\subsection{A weaker higher \texorpdfstring{\(abc\)}{abc} hypothesis over a fixed field}
+
+Fix a number field \(K\). Suppose that for arbitrarily large integers
+\(l\) there is a bound
+\[
+ h([a])\le c_l\rad_K(a)+C_{K,l},\qquad c_l>0,
+\]
+for nonzero entries summing to zero in \(K^l\), outside a proper closed
+subset of the projective sum-zero hyperplane. If \(c_l/l\to0\) along
+these lengths, Theorem~\ref{main} holds over \(K\) with constants
+depending on \(K,d\). In particular the fixed-field conjecture in
+\cite[Conjecture 2.1]{Looper} suffices.
+
+Take \(k=l-2\). Choose a homogeneous polynomial that vanishes on the
+exceptional set but does not vanish identically on the zero-sum
+hyperplane. As in the proof of Proposition~\ref{config}, the
+parametrization \eqref{telescope} has Zariski dense image in that
+hyperplane. The chosen polynomial therefore pulls back to a nonzero
+polynomial \(Q\). The proof of Lemma~\ref{exception} applies to coefficients
+in \(\overline{\Q}\) as well.
+For \(T\subset\PL(K)\) with \(m=\#T\ge 3+\max\{1,4\deg Q\}\)
+and any finite set \(B\) of finite places of \(K\), the estimates
+\eqref{retained} and \eqref{radical} give
+\[
+ \rho(T)\le (4c_l/k)\wt_K(B)+24c_l\Col_{K,B}(T)+O_{K,l}(1).
+\]
+In the proof of Theorem~\ref{main} work directly over \(K\). First choose
+one length making \(4c_l/k\) small enough to absorb the bad-prime term
+using Lemma~\ref{model}. With that length fixed, decrease \(\delta\)
+and increase the size threshold to absorb the collision term. Northcott's
+theorem finishes the argument as before.
+
+\subsection{Number fields of unbounded degree}\label{unbounded}
+For the relative higher \(abc\) inequality we use the normalized
+logarithmic discriminant
+\[
+ \mathfrak d_K=[K:\Q]^{-1}\log|\operatorname{disc}(K)|.
+\]
+\begin{proposition}\label{variable}
+Assume the relative sharp higher \(abc\) statement of \cite{OAI}.
+For each \(d\ge2\) there exist \(\delta_d>0\) and an integer \(M_d\)
+such that for every \(u>0\) there is \(A_{d,u}>0\) with the following
+property. For every number field \(K\) and every \(f\in K(z)\)
+of degree \(d\), if
+\[
+ \HH_K(f)> A_{d,u}[K:\Q]^u(1+\mathfrak d_K),
+\]
+then \(\#\{x\in\PL(K):\hhat_f(x)\le\delta_d\HH_K(f)\}\le M_d\).
+\end{proposition}
+\begin{proof}
+Take \(F=E=K\), \(b=1\) and \(\varepsilon=1\) in \cite{OAI}.
+The coordinate ratios lie in the base field and the relative
+ramification term vanishes. For \(a\in(K^\times)^{n+1}\) with
+\(\sum_i a_i=0\) and \(P(a_1,\ldots,a_n)\ne0\), this gives
+\[
+ h([a])\le 2\rad_K(a)+C_{n,u}[K:\Q]^u(1+\mathfrak d_K).
+\]
+For these choices, \(P\) depends only on \(n\), since it is chosen
+before \(u\) and \(K\). The proof of Proposition~\ref{config} gives
+\[
+ \rho(T)\le \frac{8}{k}\wt_K(B)
+  +48\Col_{K,B}(T)+C'_{k,u}[K:\Q]^u(1+\mathfrak d_K)
+\]
+for \(m\ge m_0(k)\). The factor \([K:\Q]^u(1+\mathfrak d_K)\) is
+at least \(1\), so the constant from Lemma~\ref{exception} is absorbed
+in the last term. Apply this bound over \(K\) to a minimizing model
+\(g\). Lemma~\ref{model} gives \(\wt_K(B_g)\ll_d H\), so the coefficient
+of \(H/k\) in the analogue of \eqref{absorb} depends only on \(d\).
+We may therefore choose \(k,\delta_d,m_1\) as in the proof of
+Theorem~\ref{main}, depending only on \(d\).
+For \(m\ge m_1\) absorption gives
+\(H\le A_{d,u}[K:\Q]^u(1+\mathfrak d_K)\) for a suitable constant.
+Under the strict hypothesis we therefore cannot choose \(m_1\)
+distinct small points. Thus \(M_d=m_1-1\) works.
+\end{proof}
+
+\subsection*{Effectivity}
+The bounds are qualitative because the argument uses only the
+existence of the exceptional polynomial and the additive constant
+in the higher \(abc\) inequality. In particular, it gives no explicit
+maximum period for a rational point of a quadratic map over \(\Q\).
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{Baker}
+M. Baker, \emph{A lower bound for average values of dynamical Green's
+functions}, Math. Res. Lett. \textbf{13} (2006), 245--257.
+\href{https://arxiv.org/pdf/math/0507484\#page=9}{Proposition 2.6}.
+
+\bibitem{Hutz}
+B. Hutz, \emph{Dynabase: A database of extreme examples in arithmetic
+dynamics}, \arx{2611.26727} (2026), pp.~5 and 7.
+
+\bibitem{Looper}
+N. Looper, \emph{The uniform boundedness and dynamical Lang conjectures
+for polynomials}, \arx{2105.05240}, version 3 (2025).
+
+\bibitem{MS}
+P. Morton and J. H. Silverman,
+\emph{Rational periodic points of rational functions},
+Int. Math. Res. Not. (1994), no.~2, 97--110.
+\href{https://academic.oup.com/imrn/article-abstract/1994/2/97/681172}{Publisher record}.
+
+\bibitem{OAI}
+OpenAI, \emph{Sharp higher abc}, Lean theorem
+\texttt{sharp\_higher\_abc} in the namespace \texttt{OAI.NumberTheory.Vojta.Unbounded},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/SharpHigherABC.lean}{statement and definitions},
+\href{https://github.com/openai/math/blob/main/lean/docs/383.md}{family 383 scope note},
+\texttt{openai/math}, commit \texttt{0a7d702ba75d}, 12 December 2026.
+
+\bibitem{Silverman}
+J. H. Silverman, \emph{The Arithmetic of Dynamical Systems},
+Graduate Texts in Mathematics \textbf{241}, Springer, New York, 2007.
+
+\bibitem{AWS}
+J. H. Silverman,
+\href{https://swc-math.github.io/aws/2010/2010SilvermanNotes.pdf\#page=18}
+{\emph{Lecture Notes on Arithmetic Dynamics}},
+Arizona Winter School, March 2010, pp.~17--18.
+
+\bibitem{MIT}
+A. V. Sutherland, \href{https://math.mit.edu/~drew/abc/}{\emph{The abc conjecture:
+verification status}}, MIT, section \texttt{SharpHigherABC}, report dated
+12 December 2026. Includes the checked statement, solution module,
+kernel replay results and comparison logs.
+
+\bibitem{Yap}
+J. W. Yap, \emph{On the number of small points for rational maps},
+\arx{2510.12039} (2025).
+
+\bibitem{Zhang}
+R. Zhang, \emph{The \(abcd\) conjecture, uniform boundedness, and
+dynamical systems}, Publ. Math. Besan\c con Alg\`ebre Th\'eorie Nr. (2024), 119--134,
+\href{https://doi.org/10.5802/pmb.58}{doi:10.5802/pmb.58}.
+\end{thebibliography}
+\medskip
+\noindent\textit{AI disclosure.} GPT-6.3 Astra provided the proof
+presented in this paper. The authors revised and formalized the proof.
+
+\smallskip
+\noindent\textit{Manuscript status.} The manuscript has not undergone
+peer review.
+\end{document}
