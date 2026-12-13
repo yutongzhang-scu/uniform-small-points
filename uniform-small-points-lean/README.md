@@ -23,6 +23,7 @@ $$
 \qquad
 \left\lvert\mathrm{Pre}(f,K)\right\rvert\le M.
 $$
+
 每个游荡点还满足 $\widehat h_f(x)>\delta d^{-M}\mathcal H_K(f)$。两条推论与主定理共用同一对常数。与论文相同，证明给出存在性，未计算具体的 $\delta,M$。
 
 ## 如何检查
