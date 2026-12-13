@@ -1,3 +1,0 @@
-✔ [5609/5611] Built UniformSmallPoints.Projective (14s)
-✔ [5610/5611] Built UniformSmallPoints (24s)
-Build completed successfully (5611 jobs).
